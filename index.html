@@ -34,6 +34,7 @@
             border-radius: 10px;
             font-size: 18px;
             font-weight: bold;
+            text-decoration: none;
             cursor: pointer;
             transition: 0.3s;
         }
@@ -45,16 +46,8 @@
 <div class="card">
     <h1>تطبيق رفيق المذاكرة</h1>
     <p>حمل التطبيق الآن على هاتفك الأندرويد وابدأ التحدي!</p>
-    <button onclick="downloadApp()" class="download-btn">تحميل التطبيق (APK)</button>
+    <a href="https://mazinboss099-dotcom.github.io/my-site/app-release.apk" download="app-release.apk" class="download-btn">تحميل التطبيق (APK)</a>
 </div>
-
-<script>
-    function downloadApp() {
-        const domain = "https://" + "github.com";
-        const file = "/mazinboss099-dotcom/my-site/releases/download/v1.0/app-release.apk";
-        window.location.href = domain + file;
-    }
-</script>
 
 </body>
 </html>
