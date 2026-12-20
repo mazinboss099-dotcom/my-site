@@ -3,140 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام التقاط صور الطلاب</title>
+    <title>تحميل تطبيق المذاكرة</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #f4f4f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
             margin: 0;
-            padding: 20px;
         }
-        .container {
-            max-width: 500px;
-            margin: auto;
+        .card {
             background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
         }
-        video, canvas {
-            width: 100%;
-            max-width: 400px;
-            border-radius: 8px;
-            background-color: #333;
-        }
-        canvas {
-            display: none; /* مخفي، نستخدمه فقط لمعالجة الصورة خلف الكواليس */
-        }
-        button {
-            background-color: #28a745;
+        h1 { color: #1e3a8a; margin-bottom: 10px; }
+        p { color: #555; margin-bottom: 30px; font-size: 16px; }
+        .download-btn {
+            display: inline-block;
+            background-color: #2563eb;
             color: white;
-            border: none;
-            padding: 12px 20px;
-            font-size: 16px;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-top: 15px;
-            width: 100%;
-        }
-        button:hover {
-            background-color: #218838;
-        }
-        #status {
-            margin-top: 15px;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
             font-weight: bold;
-            color: #555;
+            transition: 0.3s;
         }
+        .download-btn:hover { background-color: #1d4ed8; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h2>التقاط صورة الطالب</h2>
-    <p>يرجى السماح بصلاحية الكاميرا والوقوف في مكان مضيء</p>
-    
-    <!-- عرض بث الكاميرا المباشر -->
-    <video id="webcam" autoplay playsinline></video>
-    
-    <!-- عنصر مخفي لالتقاط اللقطة -->
-    <canvas id="canvas"></canvas>
-    
-    <button id="capture-btn">التقاط وإرسال الصورة</button>
-    
-    <div id="status">جاري تشغيل الكاميرا...</div>
+<div class="card">
+    <h1>تطبيق رفيق المذاكرة</h1>
+    <p>حمل التطبيق الآن على هاتفك الأندرويد وابدأ التحدي!</p>
+    <a href="https://github.com" class="download-btn">تحميل التطبيق (APK)</a>
 </div>
-
-<script>
-    const video = document.getElementById('webcam');
-    const canvas = document.getElementById('canvas');
-    const captureButton = document.getElementById('capture-btn');
-    const statusText = document.getElementById('status');
-
-    // 1. طلب الإذن وتشغيل كاميرا الطالب تلقائياً عند فتح الرابط
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
-        .then(stream => {
-            video.srcObject = stream;
-            statusText.innerText = "الكاميرا جاهزة للالتقاط.";
-        })
-        .catch(err => {
-            console.error("خطأ في تشغيل الكاميرا: ", err);
-            statusText.innerText = "فشل تشغيل الكاميرا. يرجى التحقق من الأذونات.";
-            statusText.style.color = "red";
-        });
-
-    // 2. حدث الضغط على زر التقاط الصورة
-    captureButton.addEventListener('click', () => {
-        const context = canvas.getContext('2d');
-        
-        // ضبط أبعاد الكانفاس لتطابق أبعاد الفيديو الحقيقية
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        
-        // رسم اللقطة الحالية من الفيديو داخل الكانفاس
-        context.drawImage(video, 0, 0, canvas.width, canvas.height);
-        
-        // تحويل الصورة المرسومة إلى ملف صيغته Blob (صيغة JPEG)
-        canvas.toBlob((blob) => {
-            if (blob) {
-                statusText.innerText = "جاري رفع الصورة إلى النظام...";
-                statusText.style.color = "#007bff";
-                
-                // استدعاء دالة الإرسال إلى السيرفر
-                uploadImage(blob);
-            }
-        }, 'image/jpeg', 0.9);
-    });
-
-    // 3. دالة إرسال الصورة إلى الخلفية البرمجية (سيتم ربطها بالخطوة القادمة)
-    function uploadImage(imageBlob) {
-        const formData = new FormData();
-        formData.append('student_photo', imageBlob, 'student_' + Date.now() + '.jpg');
-
-        // ملاحظة: الرابط بالأسفل تجريبي، سنقوم بتغييره في الخطوة القادمة ليربط بسيرفرك الخاص
-        fetch('https://your-backend-api.com', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => {
-            if (response.ok) {
-                statusText.innerText = "تم حفظ صورتك بنجاح! شكراً لك.";
-                statusText.style.color = "green";
-                // إيقاف الكاميرا بعد النجاح للحفاظ على الخصوصية والبطارية
-                const stream = video.srcObject;
-                const tracks = stream.getTracks();
-                tracks.forEach(track => track.stop());
-            } else {
-                throw new Error('فشل الرفع');
-            }
-        })
-        .catch(error => {
-            console.error("خطأ أثناء الرفع: ", error);
-            statusText.innerText = "حدث خطأ أثناء إرسال الصورة. حاول مرة أخرى.";
-            statusText.style.color = "red";
-        });
-    }
-</script>
 
 </body>
 </html>
