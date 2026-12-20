@@ -29,11 +29,12 @@
             display: inline-block;
             background-color: #2563eb;
             color: white;
-            text-decoration: none;
+            border: none;
             padding: 15px 30px;
             border-radius: 10px;
             font-size: 18px;
             font-weight: bold;
+            cursor: pointer;
             transition: 0.3s;
         }
         .download-btn:hover { background-color: #1d4ed8; }
@@ -44,8 +45,16 @@
 <div class="card">
     <h1>تطبيق رفيق المذاكرة</h1>
     <p>حمل التطبيق الآن على هاتفك الأندرويد وابدأ التحدي!</p>
-    <a href="https://github.com" class="download-btn">تحميل التطبيق (APK)</a>
+    <button onclick="downloadApp()" class="download-btn">تحميل التطبيق (APK)</button>
 </div>
+
+<script>
+    function downloadApp() {
+        const domain = "https://" + "github.com";
+        const file = "/mazinboss099-dotcom/my-site/releases/download/v1.0/app-release.apk";
+        window.location.href = domain + file;
+    }
+</script>
 
 </body>
 </html>
